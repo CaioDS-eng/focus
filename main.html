@@ -1,0 +1,3627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Comercial Completo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: var(--light);
+            border-bottom: 2px solid var(--secondary);
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tab.active {
+            background-color: var(--secondary);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: #d6dbdf;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        h4 {
+            color: var(--primary);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .btn-danger {
+            background-color: var(--accent);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-info {
+            background-color: var(--info);
+        }
+        
+        .btn-info:hover {
+            background-color: #138496;
+        }
+        
+        .card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -0.75rem;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 0.75rem;
+            min-width: 300px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 0.5rem;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #recibo-print, #recibo-print * {
+                visibility: visible;
+            }
+            #recibo-print {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        .recibo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            background-color: white;
+        }
+        
+        .recibo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .recibo-details {
+            margin-bottom: 2rem;
+        }
+        
+        .recibo-items {
+            margin-bottom: 2rem;
+        }
+        
+        .recibo-footer {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #000;
+            width: 300px;
+            margin: 40px auto 10px;
+            padding-top: 5px;
+        }
+        
+        .config-panel {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-box {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .client-tag {
+            display: inline-block;
+            background-color: var(--light);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .client-tag:hover {
+            background-color: #d6dbdf;
+        }
+        
+        .client-tag.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .info-badge {
+            display: inline-block;
+            background-color: var(--warning);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+        
+        .search-icon {
+            cursor: pointer;
+            padding: 0.5rem;
+            background-color: var(--light);
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .payment-method {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .caixa-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .error-message {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        
+        .success-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 2000;
+            display: none;
+            animation: slideIn 0.3s;
+        }
+        
+        .btn-icon {
+            padding: 0.5rem;
+            margin: 0 0.25rem;
+        }
+        
+        .btn-edit {
+            background-color: var(--warning);
+        }
+        
+        .tabs-clientes {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-cliente {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+        
+        .tab-cliente.active {
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .caixa-historico {
+            margin-top: 2rem;
+        }
+        
+        .caixa-dia {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .caixa-dia:hover {
+            background-color: #e9ecef;
+        }
+        
+        .caixa-dia h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .modal-detalhes-venda {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-detalhes-venda-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        
+        .pagination button {
+            margin: 0 0.25rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        .pagination button.active {
+            background-color: var(--primary);
+        }
+        
+        .categoria-badge {
+            display: inline-block;
+            background-color: var(--info);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--success);
+        }
+        
+        .chart-container {
+            height: 200px;
+            margin: 1rem 0;
+            position: relative;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25em 0.4em;
+            font-size: 75%;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+            color: #fff;
+            background-color: var(--secondary);
+        }
+        
+        .badge-success {
+            background-color: var(--success);
+        }
+        
+        .badge-warning {
+            background-color: var(--warning);
+        }
+        
+        .badge-danger {
+            background-color: var(--accent);
+        }
+        
+        .badge-info {
+            background-color: var(--info);
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .row {
+                flex-direction: column;
+            }
+            
+            .col {
+                min-width: 100%;
+            }
+            
+            .caixa-actions {
+                flex-direction: column;
+            }
+            
+            .stats-grid, .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content, .modal-detalhes-venda-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-popup" id="success-popup">
+        Operação realizada com sucesso!
+    </div>
+
+    <header>
+        <div class="logo" id="empresa-nome">Sistema Comercial</div>
+        <div class="user">
+            <span id="usuario-nome">Admin</span>
+            <div class="dropdown" style="margin-left: 15px;">
+                <button class="btn-icon"><i class="fas fa-user"></i></button>
+                <div class="dropdown-content">
+                    <a href="#" id="btn-perfil"><i class="fas fa-user-cog"></i> Perfil</a>
+                    <a href="#" id="btn-sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="tabs">
+        <div class="tab active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</div>
+        <div class="tab" data-tab="produtos"><i class="fas fa-box"></i> Planilha de Preços</div>
+        <div class="tab" data-tab="vendas"><i class="fas fa-shopping-cart"></i> Controle de Vendas</div>
+        <div class="tab" data-tab="recibos"><i class="fas fa-receipt"></i> Emitir Recibos</div>
+        <div class="tab" data-tab="caixa"><i class="fas fa-cash-register"></i> Caixa e Relatórios</div>
+        <div class="tab" data-tab="clientes"><i class="fas fa-users"></i> Clientes</div>
+        <div class="tab" data-tab="config"><i class="fas fa-cog"></i> Configurações</div>
+        <div class="tab tooltip" data-tab="backup">
+            <i class="fas fa-database"></i> Backup
+            <span class="tooltiptext">Backup e Restauração</span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- DASHBOARD -->
+        <div class="tab-content active" id="dashboard">
+            <h2>Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Resumo Financeiro</h3>
+                    <div class="stat-card">
+                        <div class="stat-label">Vendas do Mês</div>
+                        <div class="stat-value" id="stat-vendas-mes">R$ 0,00</div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" style="width: 65%"></div>
+                        </div>
+                        <div class="stat-label">65% da meta</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Estoque</h3>
+                    <div class="stat-card">
+                        <div class="stat-label">Produtos com estoque baixo</div>
+                        <div class="stat-value" id="stat-estoque-baixo">0</div>
+                        <div class="stat-label">Itens necessitando reposição</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Clientes</h3>
+                    <div class="stat-card">
+                        <div class="stat-label">Novos clientes este mês</div>
+                        <div class="stat-value" id="stat-novos-clientes">0</div>
+                        <div class="stat-label">Crescimento de 15%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Vendas Recentes</h3>
+                <table id="tabela-vendas-recentes">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Cliente</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Vendas recentes serão listadas aqui -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="row">
+                <div class="col">
+                    <div class="card">
+                        <h3>Top Produtos</h3>
+                        <table id="tabela-top-produtos">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Vendas</th>
+                                    <th>Receita</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Top produtos serão listados aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="col">
+                    <div class="card">
+                        <h3>Alertas</h3>
+                        <div id="alertas-container">
+                            <!-- Alertas serão listados aqui -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ABA DE PRODUTOS -->
+        <div class="tab-content" id="produtos">
+            <h2>Planilha de Preços</h2>
+            
+            <div class="card">
+                <h3>Adicionar Novo Produto</h3>
+                <form id="form-produto">
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="produto-codigo">Código do Produto *</label>
+                                <input type="text" id="produto-codigo" required>
+                                <div id="codigo-error" class="error-message" style="display: none;">Código já está em uso</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="produto-nome">Nome do Produto *</label>
+                                <input type="text" id="produto-nome" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="produto-categoria">Categoria</label>
+                                <select id="produto-categoria">
+                                    <option value="">Selecione uma categoria</option>
+                                    <option value="eletronicos">Eletrônicos</option>
+                                    <option value="informatica">Informática</option>
+                                    <option value="moveis">Móveis</option>
+                                    <option value="vestuario">Vestuário</option>
+                                    <option value="outros">Outros</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="produto-fornecedor">Fornecedor</label>
+                                <select id="produto-fornecedor">
+                                    <option value="">Selecione um fornecedor</option>
+                                    <!-- Fornecedores serão carregados aqui -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="produto-preco">Preço (R$) *</label>
+                                <input type="number" id="produto-preco" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="produto-estoque">Estoque *</label>
+                                <input type="number" id="produto-estoque" required value="0">
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="produto-manual">
+                                <label for="produto-manual">Produto manual (sem controle de estoque)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="produto-descricao">Descrição</label>
+                        <textarea id="produto-descricao" rows="2"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-success"><i class="fas fa-plus"></i> Adicionar Produto</button>
+                    <button type="button" id="btn-importar-produtos" class="btn-info"><i class="fas fa-file-import"></i> Importar CSV</button>
+                    <button type="button" id="btn-exportar-produtos" class="btn-info"><i class="fas fa-file-export"></i> Exportar CSV</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>Lista de Produtos</h3>
+                <div class="row">
+                    <div class="col">
+                        <input type="text" class="search-box" id="search-produtos" placeholder="Buscar por ID, código, nome ou categoria...">
+                    </div>
+                    <div class="col">
+                        <select id="filter-categoria">
+                            <option value="">Todas as categorias</option>
+                            <option value="eletronicos">Eletrônicos</option>
+                            <option value="informatica">Informática</option>
+                            <option value="moveis">Móveis</option>
+                            <option value="vestuario">Vestuário</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="tabela-produtos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Categoria</th>
+                                <th>Preço (R$)</th>
+                                <th>Estoque</th>
+                                <th>Tipo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Os produtos serão adicionados aqui via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="paginacao-produtos">
+                    <!-- Paginação será adicionada aqui -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- ABA DE VENDAS -->
+        <div class="tab-content" id="vendas">
+            <h2>Controle de Vendas</h2>
+            
+            <div class="card">
+                <h3>Registrar Nova Venda</h3>
+                <form id="form-venda">
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="venda-cliente">Cliente (opcional)</label>
+                                <div style="display: flex; align-items: center;">
+                                    <input type="text" id="venda-cliente-input" placeholder="Cliente não selecionado" readonly style="flex: 1; margin-right: 0.5rem;">
+                                    <div class="search-icon" id="btn-selecionar-cliente-venda">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="venda-cliente-id">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="venda-data">Data *</label>
+                                <input type="date" id="venda-data" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="venda-produto">Selecionar Produto</label>
+                                <select id="venda-produto">
+                                    <option value="">Selecione um produto</option>
+                                    <!-- Os produtos serão preenchidos via JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="venda-quantidade">Quantidade *</label>
+                                <input type="number" id="venda-quantidade" value="1" min="1" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="venda-descricao">Descrição do Item (opcional)</label>
+                                <input type="text" id="venda-descricao">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="venda-preco-manual">Preço Manual (R$) (opcional)</label>
+                                <input type="number" id="venda-preco-manual" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="btn-adicionar-item" class="btn-success"><i class="fas fa-plus"></i> Adicionar Item</button>
+                    
+                    <div class="form-group">
+                        <h4>Itens da Venda</h4>
+                        <table id="tabela-itens-venda">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Quantidade</th>
+                                    <th>Preço Unit.</th>
+                                    <th>Subtotal</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Itens da venda serão adicionados aqui -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="3">Total</th>
+                                    <th id="venda-total">R$ 0,00</th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h4>Forma de Pagamento</h4>
+                        <div class="payment-methods">
+                            <div class="payment-method">
+                                <label for="pagamento-principal">Forma de Pagamento Principal *</label>
+                                <select id="pagamento-principal" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="pix">PIX</option>
+                                    <option value="credito">Cartão de Crédito</option>
+                                    <option value="debito">Cartão de Débito</option>
+                                    <option value="dinheiro">Dinheiro</option>
+                                </select>
+                            </div>
+                            <div class="payment-method">
+                                <label for="pagamento-valor-principal">Valor (R$) *</label>
+                                <input type="number" id="pagamento-valor-principal" step="0.01" required value="0">
+                            </div>
+                        </div>
+                        
+                        <div id="pagamento-adicional-container" style="display: none;">
+                            <h5>Pagamento Adicional</h5>
+                            <div class="payment-methods">
+                                <div class="payment-method">
+                                    <label for="pagamento-adicional">Forma de Pagamento Adicional</label>
+                                    <select id="pagamento-adicional">
+                                        <option value="">Selecione...</option>
+                                        <option value="pix">PIX</option>
+                                        <option value="credito">Cartão de Crédito</option>
+                                        <option value="debito">Cartão de Débito</option>
+                                        <option value="dinheiro">Dinheiro</option>
+                                    </select>
+                                </div>
+                                <div class="payment-method">
+                                    <label for="pagamento-valor-adicional">Valor Adicional (R$)</label>
+                                    <input type="number" id="pagamento-valor-adicional" step="0.01" value="0">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" id="btn-adicionar-pagamento" class="btn-warning" style="margin-top: 1rem;">
+                            <i class="fas fa-plus"></i> Adicionar outra forma de pagamento
+                        </button>
+                        
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label for="pagamento-total">Total do Pagamento</label>
+                            <input type="number" id="pagamento-total" step="0.01" value="0" readonly>
+                        </div>
+                        <div id="pagamento-diferenca" class="error-message" style="display: none;">O valor do pagamento não corresponde ao total da venda</div>
+                    </div>
+                    
+                    <button type="submit" class="btn-success"><i class="fas fa-check"></i> Finalizar Venda</button>
+                    <button type="button" id="btn-salvar-orcamento" class="btn-info"><i class="fas fa-file-alt"></i> Salvar como Orçamento</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>Histórico de Vendas</h3>
+                <div class="row">
+                    <div class="col">
+                        <input type="text" class="search-box" id="search-vendas" placeholder="Buscar vendas...">
+                    </div>
+                    <div class="col">
+                        <input type="date" id="filter-data-inicio" class="search-box" placeholder="Data início">
+                    </div>
+                    <div class="col">
+                        <input type="date" id="filter-data-fim" class="search-box" placeholder="Data fim">
+                    </div>
+                </div>
+                <table id="tabela-vendas">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Cliente</th>
+                            <th>Valor Total</th>
+                            <th>Pagamento</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Vendas serão listadas aqui -->
+                    </tbody>
+                </table>
+                <div class="pagination" id="paginacao-vendas">
+                    <!-- Paginação será adicionada aqui -->
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Orçamentos</h3>
+                <table id="tabela-orcamentos">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Cliente</th>
+                            <th>Valor Total</th>
+                            <th>Validade</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Orçamentos serão listados aqui -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- ABA DE RECIBOS -->
+        <div class="tab-content" id="recibos">
+            <h2>Emitir Recibos</h2>
+            
+            <div class="card">
+                <h3>Dados do Recibo</h3>
+                <form id="form-recibo">
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="recibo-cliente">Cliente (opcional)</label>
+                                <div style="display: flex; align-items: center;">
+                                    <input type="text" id="recibo-cliente-input" placeholder="Cliente não selecionado" readonly style="flex: 1; margin-right: 0.5rem;">
+                                    <div class="search-icon" id="btn-selecionar-cliente-recibo">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="recibo-cliente-id">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="recibo-data">Data *</label>
+                                <input type="date" id="recibo-data" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="recibo-numero">Número do Recibo</label>
+                                <input type="text" id="recibo-numero" value="0001">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="recibo-valor">Valor (R$) *</label>
+                                <input type="number" id="recibo-valor" step="0.01" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recibo-referente">Referente *</label>
+                        <textarea id="recibo-referente" rows="3" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-success"><i class="fas fa-check"></i> Gerar Recibo</button>
+                    <button type="button" id="btn-enviar-email" class="btn-info" disabled><i class="fas fa-envelope"></i> Enviar por E-mail</button>
+                </form>
+            </div>
+            
+            <div class="card no-print">
+                <h3>Visualização do Recibo</h3>
+                <p>Preencha os dados acima e clique em "Gerar Recibo" para visualizar.</p>
+                <button id="btn-imprimir-recibo" class="btn-success" disabled><i class="fas fa-print"></i> Imprimir Recibo</button>
+                <button type="button" id="btn-salvar-modelo" class="btn-info"><i class="fas fa-save"></i> Salvar como Modelo</button>
+            </div>
+            
+            <div id="recibo-print" class="recibo-container" style="display: none;">
+                <div class="recibo-header">
+                    <h2>RECIBO</h2>
+                    <p><strong id="recibo-print-empresa">Empresa: </strong></p>
+                    <p id="recibo-print-cnpj">CNPJ: </p>
+                    <p id="recibo-print-endereco">Endereço: </p>
+                </div>
+                
+                <div class="recibo-details">
+                    <p>Número: <span id="recibo-print-numero"></span></p>
+                    <p>Recebi de: <span id="recibo-print-cliente"></span></p>
+                    <p>A quantia de: R$ <span id="recibo-print-valor"></span></p>
+                    <p>Referente a: <span id="recibo-print-referente"></span></p>
+                    <p>Data: <span id="recibo-print-data"></span></p>
+                </div>
+                
+                <div class="recibo-footer">
+                    <p>________________________________________</p>
+                    <p>Assinatura</p>
+                    <div class="signature-line">
+                        <p id="recibo-print-assinatura">Nome do Responsável</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ABA DE CAIXA E RELATÓRIOS -->
+        <div class="tab-content" id="caixa">
+            <h2>Caixa e Relatórios</h2>
+            
+            <div class="card">
+                <h3>Movimentações de Caixa</h3>
+                
+                <div class="caixa-actions">
+                    <button id="btn-abrir-caixa" class="btn-success"><i class="fas fa-lock-open"></i> Abrir Caixa</button>
+                    <button id="btn-fechar-caixa" class="btn-warning"><i class="fas fa-lock"></i> Fechar Caixa</button>
+                    <button id="btn-retirada-caixa" class="btn-danger"><i class="fas fa-money-bill-wave"></i> Registrar Retirada</button>
+                    <button id="btn-relatorio-diario" class="btn-info"><i class="fas fa-chart-line"></i> Relatório Diário</button>
+                </div>
+                
+                <div class="config-panel">
+                    <p><strong>Saldo Inicial:</strong> <span id="saldo-inicial">R$ 0,00</span></p>
+                    <p><strong>Saldo Atual:</strong> <span id="saldo-atual">R$ 0,00</span></p>
+                    <p><strong>Status:</strong> <span id="status-caixa">Fechado</span></p>
+                    <p><strong>Data de Abertura:</strong> <span id="data-abertura">-</span></p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total em Vendas</div>
+                        <div class="stat-value" id="stat-vendas">R$ 0,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">PIX</div>
+                        <div class="stat-value" id="stat-pix">R$ 0,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Cartão de Crédito</div>
+                        <div class="stat-value" id="stat-credito">R$ 0,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Cartão de Débito</div>
+                        <div class="stat-value" id="stat-debito">R$ 0,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Dinheiro</div>
+                        <div class="stat-value" id="stat-dinheiro">R$ 0,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Retiradas</div>
+                        <div class="stat-value" id="stat-retiradas">R$ 0,00</div>
+                    </div>
+                </div>
+                
+                <div class="caixa-historico">
+                    <h3>Histórico de Caixas Anteriores</h3>
+                    <div id="lista-caixas-anteriores">
+                        <!-- Caixas anteriores serão listados aqui -->
+                    </div>
+                </div>
+                
+                <h3>Histórico de Vendas</h3>
+                <div class="row">
+                    <div class="col">
+                        <input type="text" class="search-box" id="search-vendas-caixa" placeholder="Buscar vendas...">
+                    </div>
+                    <div class="col">
+                        <input type="date" id="filter-data-inicio-caixa" class="search-box" placeholder="Data início">
+                    </div>
+                    <div class="col">
+                        <input type="date" id="filter-data-fim-caixa" class="search-box" placeholder="Data fim">
+                    </div>
+                </div>
+                <table id="tabela-vendas-caixa">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Cliente</th>
+                            <th>Valor Total</th>
+                            <th>Pagamento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Vendas serão listadas aqui -->
+                    </tbody>
+                </table>
+                <div class="pagination" id="paginacao-vendas-caixa">
+                    <!-- Paginação será adicionada aqui -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- ABA DE CLIENTES -->
+        <div class="tab-content" id="clientes">
+            <h2>Gestão de Clientes</h2>
+            
+            <div class="tabs-clientes">
+                <div class="tab-cliente active" data-tab="lista-clientes">Lista de Clientes</div>
+                <div class="tab-cliente" data-tab="cards-clientes">Visualização em Cards</div>
+                <div class="tab-cliente" data-tab="crm">CRM e Comunicação</div>
+            </div>
+            
+            <div class="tab-cliente-content active" id="lista-clientes">
+                <div class="card">
+                    <h3>Adicionar Novo Cliente</h3>
+                    <form id="form-cliente">
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="cliente-nome">Nome/Razão Social *</label>
+                                    <input type="text" id="cliente-nome" required>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="cliente-documento">CPF/CNPJ</label>
+                                    <input type="text" id="cliente-documento">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="cliente-email">E-mail</label>
+                                    <input type="email" id="cliente-email">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="cliente-telefone">Telefone</label>
+                                    <input type="text" id="cliente-telefone">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="cliente-endereco">Endereço</label>
+                                    <input type="text" id="cliente-endereco">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="cliente-cep">CEP</label>
+                                    <input type="text" id="cliente-cep">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="cliente-data-nascimento">Data de Nascimento</label>
+                                    <input type="date" id="cliente-data-nascimento">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="cliente-newsletter">
+                                    <label for="cliente-newsletter">Receber newsletter e promoções</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-success"><i class="fas fa-plus"></i> Adicionar Cliente</button>
+                        <button type="button" id="btn-importar-clientes" class="btn-info"><i class="fas fa-file-import"></i> Importar CSV</button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <h3>Lista de Clientes</h3>
+                    <input type="text" class="search-box" id="search-clientes" placeholder="Buscar por ID, nome ou CPF/CNPJ...">
+                    <table id="tabela-clientes">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>CPF/CNPJ</th>
+                                <th>Contato</th>
+                                <th>Última Compra</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Clientes serão listados aqui -->
+                        </tbody>
+                    </table>
+                    <div class="pagination" id="paginacao-clientes">
+                        <!-- Paginação será adicionada aqui -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-cliente-content" id="cards-clientes">
+                <div class="card">
+                    <h3>Clientes em Formato de Cards</h3>
+                    <input type="text" class="search-box" id="search-clientes-cards" placeholder="Buscar clientes...">
+                    <div class="row" id="cards-clientes-container">
+                        <!-- Cards de clientes serão adicionados aqui -->
+                    </div>
+                    <div class="pagination" id="paginacao-clientes-cards">
+                        <!-- Paginação será adicionada aqui -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-cliente-content" id="crm">
+                <div class="card">
+                    <h3>CRM - Gestão de Relacionamento</h3>
+                    <div class="row">
+                        <div class="col">
+                            <div class="stat-card">
+                                <div class="stat-label">Clientes Ativos</div>
+                                <div class="stat-value" id="stat-clientes-ativos">0</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stat-card">
+                                <div class="stat-label">Ticket Médio</div>
+                                <div class="stat-value" id="stat-ticket-medio">R$ 0,00</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stat-card">
+                                <div class="stat-label">Frequência de Compra</div>
+                                <div class="stat-value" id="stat-frequencia-compra">0 dias</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Aniversariantes do Mês</h3>
+                    <table id="tabela-aniversariantes">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Data de Nascimento</th>
+                                <th>Contato</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Aniversariantes serão listados aqui -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Comunicação com Clientes</h3>
+                    <div class="form-group">
+                        <label for="comunicacao-assunto">Assunto</label>
+                        <input type="text" id="comunicacao-assunto">
+                    </div>
+                    <div class="form-group">
+                        <label for="comunicacao-mensagem">Mensagem</label>
+                        <textarea id="comunicacao-mensagem" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="comunicacao-destinatarios">Destinatários</label>
+                        <select id="comunicacao-destinatarios" multiple>
+                            <option value="todos">Todos os clientes</option>
+                            <option value="newsletter">Clientes que aceitam newsletter</option>
+                            <option value="aniversariantes">Aniversariantes do mês</option>
+                        </select>
+                    </div>
+                    <button type="button" id="btn-enviar-comunicacao" class="btn-success"><i class="fas fa-paper-plane"></i> Enviar Comunicação</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ABA DE CONFIGURAÇÕES -->
+        <div class="tab-content" id="config">
+            <h2>Configurações da Empresa</h2>
+            
+            <div class="card">
+                <h3>Informações da Empresa</h3>
+                <form id="form-empresa">
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="empresa-nome-fantasia">Nome Fantasia *</label>
+                                <input type="text" id="empresa-nome-fantasia" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="empresa-razao-social">Razão Social *</label>
+                                <input type="text" id="empresa-razao-social" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="empresa-cnpj">CNPJ *</label>
+                                <input type="text" id="empresa-cnpj" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="empresa-telefone">Telefone</label>
+                                <input type="text" id="empresa-telefone">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="empresa-endereco">Endereço *</label>
+                                <input type="text" id="empresa-endereco" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="empresa-cep">CEP *</label>
+                                <input type="text" id="empresa-cep" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="empresa-numero">Número *</label>
+                                <input type="text" id="empresa-numero" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="empresa-responsavel">Responsável *</label>
+                                <input type="text" id="empresa-responsavel" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="empresa-logo">Logo da Empresa</label>
+                        <input type="file" id="empresa-logo" accept="image/*">
+                    </div>
+                    
+                    <button type="submit" class="btn-success"><i class="fas fa-save"></i> Salvar Configurações</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>Dados Atuais da Empresa</h3>
+                <div class="config-panel">
+                    <p><strong>Nome Fantasia:</strong> <span id="current-empresa-nome-fantasia">Não configurado</span></p>
+                    <p><strong>Razão Social:</strong> <span id="current-empresa-razao-social">Não configurado</span></p>
+                    <p><strong>CNPJ:</strong> <span id="current-empresa-cnpj">Não configurado</span></p>
+                    <p><strong>Endereço:</strong> <span id="current-empresa-endereco">Não configurado</span></p>
+                    <p><strong>CEP:</strong> <span id="current-empresa-cep">Não configurado</span></p>
+                    <p><strong>Número:</strong> <span id="current-empresa-numero">Não configurado</span></p>
+                    <p><strong>Telefone:</strong> <span id="current-empresa-telefone">Não configurado</span></p>
+                    <p><strong>Responsável:</strong> <span id="current-empresa-responsavel">Não configurado</span></p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Configurações do Sistema</h3>
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="config-itens-por-pagina">Itens por página</label>
+                            <input type="number" id="config-itens-por-pagina" value="10" min="5" max="100">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="config-alerta-estoque">Alerta de estoque mínimo</label>
+                            <input type="number" id="config-alerta-estoque" value="5" min="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="config-notificacoes">
+                            <label for="config-notificacoes">Ativar notificações</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="config-backup-automatico">
+                            <label for="config-backup-automatico">Backup automático</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="btn-salvar-configs" class="btn-success"><i class="fas fa-save"></i> Salvar Configurações</button>
+            </div>
+        </div>
+        
+        <!-- ABA DE BACKUP -->
+        <div class="tab-content" id="backup">
+            <h2>Backup e Restauração</h2>
+            
+            <div class="card">
+                <h3>Backup dos Dados</h3>
+                <p>Realize backup completo dos dados do sistema para evitar perdas de informação.</p>
+                <button id="btn-backup" class="btn-success"><i class="fas fa-download"></i> Fazer Backup</button>
+                <button id="btn-agendar-backup" class="btn-info"><i class="fas fa-calendar"></i> Agendar Backup Automático</button>
+                
+                <div class="config-panel" style="margin-top: 20px;">
+                    <h4>Últimos Backups Realizados</h4>
+                    <table id="tabela-backups">
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Tamanho</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Backups serão listados aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Restauração de Dados</h3>
+                <p>Restaurar dados a partir de um backup anterior.</p>
+                <div class="form-group">
+                    <label for="backup-file">Selecionar arquivo de backup</label>
+                    <input type="file" id="backup-file" accept=".json">
+                </div>
+                <button id="btn-restaurar" class="btn-warning"><i class="fas fa-upload"></i> Restaurar Backup</button>
+                
+                <div class="error-message" id="restore-error" style="display: none; margin-top: 15px;">
+                    Erro ao restaurar backup. Verifique o arquivo selecionado.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Limpeza de Dados</h3>
+                <p>Remover dados antigos para melhorar o desempenho do sistema.</p>
+                <div class="form-group">
+                    <label for="cleanup-date">Remover dados anteriores a:</label>
+                    <input type="date" id="cleanup-date">
+                </div>
+                <button id="btn-limpar-dados" class="btn-danger"><i class="fas fa-trash"></i> Limpar Dados Antigos</button>
+                <div class="error-message" style="margin-top: 10px;">
+                    Atenção: Esta ação não pode ser desfeita. Faça um backup antes de prosseguir.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Seleção de Clientes -->
+    <div id="modal-clientes" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Selecionar Cliente</h3>
+            <input type="text" class="search-box" id="modal-search-clientes" placeholder="Buscar por ID, nome ou CPF/CNPJ...">
+            <div id="modal-lista-clientes">
+                <!-- Clientes serão listados aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Retirada de Caixa -->
+    <div id="modal-retirada" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Registrar Retirada de Caixa</h3>
+            <div class="form-group">
+                <label for="retirada-valor">Valor (R$)</label>
+                <input type="number" id="retirada-valor" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="retirada-motivo">Motivo</label>
+                <input type="text" id="retirada-motivo" required>
+            </div>
+            <button id="btn-confirmar-retirada" class="btn-success">Confirmar Retirada</button>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes da Venda -->
+    <div id="modal-detalhes-venda" class="modal-detalhes-venda">
+        <div class="modal-detalhes-venda-content">
+            <span class="close">&times;</span>
+            <h3>Detalhes da Venda</h3>
+            <div id="detalhes-venda-conteudo">
+                <!-- Detalhes da venda serão preenchidos aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição de Cliente -->
+    <div id="modal-editar-cliente" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Editar Cliente</h3>
+            <form id="form-editar-cliente">
+                <input type="hidden" id="editar-cliente-id">
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="editar-cliente-nome">Nome/Razão Social *</label>
+                            <input type="text" id="editar-cliente-nome" required>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="editar-cliente-documento">CPF/CNPJ</label>
+                            <input type="text" id="editar-cliente-documento">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="editar-cliente-email">E-mail</label>
+                            <input type="email" id="editar-cliente-email">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="editar-cliente-telefone">Telefone</label>
+                            <input type="text" id="editar-cliente-telefone">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="editar-cliente-endereco">Endereço</label>
+                            <input type="text" id="editar-cliente-endereco">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="editar-cliente-cep">CEP</label>
+                            <input type="text" id="editar-cliente-cep">
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-success">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirmacao" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="confirmacao-titulo">Confirmar ação</h3>
+            <p id="confirmacao-mensagem">Tem certeza que deseja realizar esta ação?</p>
+            <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                <button id="btn-confirmacao-cancelar" class="btn-danger" style="margin-right: 10px;">Cancelar</button>
+                <button id="btn-confirmacao-ok" class="btn-success">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados iniciais de exemplo
+        let produtos = [
+            { id: 1, codigo: "P001", nome: "Produto A", preco: 50.00, estoque: 100, manual: false, descricao: "", categoria: "eletronicos", fornecedor: 1 },
+            { id: 2, codigo: "P002", nome: "Produto B", preco: 75.50, estoque: 80, manual: false, descricao: "", categoria: "informatica", fornecedor: 2 },
+            { id: 3, codigo: "P003", nome: "Produto C", preco: 120.00, estoque: 50, manual: false, descricao: "", categoria: "moveis", fornecedor: 1 },
+            { id: 4, codigo: "M001", nome: "Serviço Personalizado", preco: 0.00, estoque: 0, manual: true, descricao: "Produto manual - preço a ser definido na venda", categoria: "outros", fornecedor: 3 }
+        ];
+        
+        let clientes = [
+            { id: 1, nome: "Cliente Avulso", documento: "", email: "", telefone: "", endereco: "", cep: "", dataNascimento: null, newsletter: false },
+            { id: 2, nome: "João Silva", documento: "123.456.789-00", email: "joao@email.com", telefone: "(11) 99999-9999", endereco: "Rua das Flores, 123", cep: "01234-567", dataNascimento: "1990-05-15", newsletter: true },
+            { id: 3, nome: "Empresa XYZ Ltda", documento: "12.345.678/0001-90", email: "contato@xyz.com", telefone: "(11) 3333-3333", endereco: "Av. Principal, 1000", cep: "04567-890", dataNascimento: null, newsletter: false }
+        ];
+        
+        let vendas = [];
+        let orcamentos = [];
+        let itensVendaAtual = [];
+        let clienteVendaAtual = null;
+        let clienteReciboAtual = null;
+        
+        let fornecedores = [
+            { id: 1, nome: "Fornecedor A", documento: "12.345.678/0001-00", email: "fornecedora@email.com", telefone: "(11) 1111-1111" },
+            { id: 2, nome: "Fornecedor B", documento: "23.456.789/0001-00", email: "fornecedorb@email.com", telefone: "(11) 2222-2222" },
+            { id: 3, nome: "Fornecedor C", documento: "34.567.890/0001-00", email: "fornecedorc@email.com", telefone: "(11) 3333-3333" }
+        ];
+        
+        // Configurações da empresa
+        let empresaConfig = {
+            nomeFantasia: "",
+            razaoSocial: "",
+            cnpj: "",
+            endereco: "",
+            cep: "",
+            numero: "",
+            telefone: "",
+            responsavel: "",
+            logo: null
+        };
+        
+        // Configurações do sistema
+        let sistemaConfig = {
+            itensPorPagina: 10,
+            alertaEstoque: 5,
+            notificacoes: true,
+            backupAutomatico: false
+        };
+        
+        // Controle de caixa
+        let caixa = {
+            aberto: false,
+            saldoInicial: 0,
+            saldoAtual: 0,
+            movimentacoes: [],
+            retiradas: 0,
+            dataAbertura: null,
+            dataFechamento: null
+        };
+        
+        // Histórico de caixas
+        let caixasAnteriores = [];
+        
+        // Backup
+        let backups = [];
+        
+        // Paginação
+        let paginacao = {
+            produtos: { paginaAtual: 1, totalPaginas: 1 },
+            clientes: { paginaAtual: 1, totalPaginas: 1 },
+            vendas: { paginaAtual: 1, totalPaginas: 1 }
+        };
+        
+        // Função para formatar valores monetários
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+        
+        // Função para mostrar popup de sucesso
+        function mostrarPopupSucesso(mensagem) {
+            const popup = document.getElementById('success-popup');
+            popup.textContent = mensagem;
+            popup.style.display = 'block';
+            
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Função para mostrar modal de confirmação
+        function mostrarConfirmacao(titulo, mensagem, callback) {
+            document.getElementById('confirmacao-titulo').textContent = titulo;
+            document.getElementById('confirmacao-mensagem').textContent = mensagem;
+            document.getElementById('modal-confirmacao').style.display = 'block';
+            
+            document.getElementById('btn-confirmacao-ok').onclick = function() {
+                document.getElementById('modal-confirmacao').style.display = 'none';
+                callback(true);
+            };
+            
+            document.getElementById('btn-confirmacao-cancelar').onclick = function() {
+                document.getElementById('modal-confirmacao').style.display = 'none';
+                callback(false);
+            };
+        }
+        
+        // Função para inicializar a aplicação
+        function inicializar() {
+            // Carregar dados salvos no localStorage
+            carregarDadosSalvos();
+            
+            // Configurar tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remover classe active de todas as tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // Adicionar classe active à tab clicada
+                    tab.classList.add('active');
+                    
+                    // Esconder todos os conteúdos
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Mostrar o conteúdo correspondente
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Atualizar dados específicos da aba
+                    if (tabId === 'vendas' || tabId === 'recibos') {
+                        carregarClientesParaSelecao();
+                    } else if (tabId === 'caixa') {
+                        atualizarDadosCaixa();
+                        carregarCaixasAnteriores();
+                    } else if (tabId === 'clientes') {
+                        carregarClientesCards();
+                    } else if (tabId === 'dashboard') {
+                        atualizarDashboard();
+                    }
+                });
+            });
+            
+            // Configurar tabs de clientes
+            const tabsClientes = document.querySelectorAll('.tab-cliente');
+            tabsClientes.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remover classe active de todas as tabs
+                    tabsClientes.forEach(t => t.classList.remove('active'));
+                    // Adicionar classe active à tab clicada
+                    tab.classList.add('active');
+                    
+                    // Esconder todos os conteúdos
+                    document.querySelectorAll('.tab-cliente-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Mostrar o conteúdo correspondente
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Configurar data atual nos formulários
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('venda-data').value = hoje;
+            document.getElementById('recibo-data').value = hoje;
+            
+            // Validar data da venda (não pode ser futura)
+            document.getElementById('venda-data').addEventListener('change', function() {
+                const dataSelecionada = new Date(this.value);
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                
+                if (dataSelecionada > hoje) {
+                    alert('Não é possível registrar vendas com data futura.');
+                    this.value = hoje.toISOString().split('T')[0];
+                }
+            });
+            
+            // Configurar toggle de produto manual
+            document.getElementById('produto-manual').addEventListener('change', function() {
+                const estoqueInput = document.getElementById('produto-estoque');
+                
+                if (this.checked) {
+                    estoqueInput.disabled = true;
+                    estoqueInput.required = false;
+                } else {
+                    estoqueInput.disabled = false;
+                    estoqueInput.required = true;
+                }
+            });
+            
+            // Verificar se código do produto já existe
+            document.getElementById('produto-codigo').addEventListener('blur', function() {
+                const codigo = this.value.trim();
+                if (!codigo) return;
+                
+                const codigoExistente = produtos.find(p => p.codigo === codigo);
+                const errorElement = document.getElementById('codigo-error');
+                
+                if (codigoExistente) {
+                    errorElement.style.display = 'block';
+                } else {
+                    errorElement.style.display = 'none';
+                }
+            });
+            
+            // Configurar botão para adicionar forma de pagamento
+            document.getElementById('btn-adicionar-pagamento').addEventListener('click', function() {
+                const container = document.getElementById('pagamento-adicional-container');
+                if (container.style.display === 'none') {
+                    container.style.display = 'block';
+                    this.innerHTML = '<i class="fas fa-minus"></i> Remover forma de pagamento adicional';
+                } else {
+                    container.style.display = 'none';
+                    document.getElementById('pagamento-adicional').value = '';
+                    document.getElementById('pagamento-valor-adicional').value = '0';
+                    this.innerHTML = '<i class="fas fa-plus"></i> Adicionar outra forma de pagamento';
+                    atualizarTotalPagamento();
+                }
+            });
+            
+            // Carregar dados iniciais
+            carregarFornecedores();
+            carregarProdutos();
+            carregarClientes();
+            carregarVendas();
+            atualizarDadosEmpresaDisplay();
+            atualizarDashboard();
+            
+            // Configurar formulário de produto
+            document.getElementById('form-produto').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const codigo = document.getElementById('produto-codigo').value.trim();
+                const nome = document.getElementById('produto-nome').value;
+                const preco = parseFloat(document.getElementById('produto-preco').value);
+                const estoque = parseInt(document.getElementById('produto-estoque').value);
+                const manual = document.getElementById('produto-manual').checked;
+                const descricao = document.getElementById('produto-descricao').value;
+                const categoria = document.getElementById('produto-categoria').value;
+                const fornecedor = parseInt(document.getElementById('produto-fornecedor').value);
+                
+                // Verificar se código já existe
+                const codigoExistente = produtos.find(p => p.codigo === codigo);
+                if (codigoExistente) {
+                    alert('Este código de produto já está em uso. Por favor, utilize outro código.');
+                    return;
+                }
+                
+                const novoProduto = {
+                    id: produtos.length > 0 ? Math.max(...produtos.map(p => p.id)) + 1 : 1,
+                    codigo,
+                    nome,
+                    preco,
+                    estoque: manual ? 0 : estoque,
+                    manual,
+                    descricao,
+                    categoria,
+                    fornecedor
+                };
+                
+                produtos.push(novoProduto);
+                salvarDados();
+                carregarProdutos();
+                this.reset();
+                document.getElementById('produto-manual').checked = false;
+                document.getElementById('produto-estoque').disabled = false;
+                document.getElementById('produto-estoque').required = true;
+                document.getElementById('codigo-error').style.display = 'none';
+                
+                mostrarPopupSucesso('Produto adicionado com sucesso!');
+            });
+            
+            // Configurar formulário de venda
+            document.getElementById('form-venda').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (itensVendaAtual.length === 0) {
+                    alert('Adicione pelo menos um item à venda.');
+                    return;
+                }
+                
+                // Verificar se o pagamento corresponde ao total
+                const totalVenda = itensVendaAtual.reduce((soma, item) => soma + item.subtotal, 0);
+                const totalPagamento = calcularTotalPagamento();
+                
+                if (totalPagamento !== totalVenda) {
+                    alert('O valor do pagamento não corresponde ao total da venda.');
+                    return;
+                }
+                
+                const data = document.getElementById('venda-data').value;
+                const total = totalVenda;
+                
+                // Obter formas de pagamento
+                const formaPrincipal = document.getElementById('pagamento-principal').value;
+                const valorPrincipal = parseFloat(document.getElementById('pagamento-valor-principal').value);
+                
+                const formasPagamento = {
+                    [formaPrincipal]: valorPrincipal
+                };
+                
+                // Adicionar forma adicional se existir
+                const formaAdicional = document.getElementById('pagamento-adicional').value;
+                const valorAdicional = parseFloat(document.getElementById('pagamento-valor-adicional').value);
+                
+                if (formaAdicional && valorAdicional > 0) {
+                    formasPagamento[formaAdicional] = valorAdicional;
+                }
+                
+                const novaVenda = {
+                    id: vendas.length > 0 ? Math.max(...vendas.map(v => v.id)) + 1 : 1,
+                    cliente: clienteVendaAtual,
+                    data,
+                    total,
+                    formasPagamento,
+                    itens: [...itensVendaAtual],
+                    status: 'concluida'
+                };
+                
+                // Atualizar estoque (apenas para produtos não manuais)
+                novaVenda.itens.forEach(item => {
+                    if (!item.manual) {
+                        const produto = produtos.find(p => p.id === item.produtoId);
+                        produto.estoque -= item.quantidade;
+                    }
+                });
+                
+                vendas.push(novaVenda);
+                
+                // Atualizar caixa se estiver aberto
+                if (caixa.aberto) {
+                    // Adicionar dinheiro ao caixa
+                    if (formasPagamento.dinheiro) {
+                        caixa.saldoAtual += formasPagamento.dinheiro;
+                    }
+                    
+                    caixa.movimentacoes.push({
+                        tipo: 'venda',
+                        valor: total,
+                        data: new Date(),
+                        descricao: `Venda #${novaVenda.id}`
+                    });
+                }
+                
+                salvarDados();
+                carregarVendas();
+                carregarProdutos(); // Para atualizar o estoque na lista
+                
+                // Limpar formulário
+                itensVendaAtual = [];
+                clienteVendaAtual = null;
+                atualizarItensVenda();
+                atualizarClienteSelecionado();
+                this.reset();
+                document.getElementById('venda-data').value = hoje;
+                document.getElementById('pagamento-principal').value = '';
+                document.getElementById('pagamento-valor-principal').value = '0';
+                document.getElementById('pagamento-adicional').value = '';
+                document.getElementById('pagamento-valor-adicional').value = '0';
+                document.getElementById('pagamento-adicional-container').style.display = 'none';
+                document.getElementById('btn-adicionar-pagamento').textContent = 'Adicionar outra forma de pagamento';
+                document.getElementById('pagamento-total').value = '0';
+                document.getElementById('venda-cliente-input').value = '';
+                
+                mostrarPopupSucesso('Venda finalizada com sucesso!');
+            });
+            
+            // Configurar botão para salvar orçamento
+            document.getElementById('btn-salvar-orcamento').addEventListener('click', function() {
+                if (itensVendaAtual.length === 0) {
+                    alert('Adicione pelo menos um item ao orçamento.');
+                    return;
+                }
+                
+                const data = document.getElementById('venda-data').value;
+                const total = itensVendaAtual.reduce((soma, item) => soma + item.subtotal, 0);
+                
+                // Calcular data de validade (30 dias a partir de hoje)
+                const dataValidade = new Date();
+                dataValidade.setDate(dataValidade.getDate() + 30);
+                const dataValidadeStr = dataValidade.toISOString().split('T')[0];
+                
+                const novoOrcamento = {
+                    id: orcamentos.length > 0 ? Math.max(...orcamentos.map(o => o.id)) + 1 : 1,
+                    cliente: clienteVendaAtual,
+                    data,
+                    dataValidade: dataValidadeStr,
+                    total,
+                    itens: [...itensVendaAtual],
+                    status: 'pendente'
+                };
+                
+                orcamentos.push(novoOrcamento);
+                salvarDados();
+                
+                // Limpar formulário
+                itensVendaAtual = [];
+                clienteVendaAtual = null;
+                atualizarItensVenda();
+                atualizarClienteSelecionado();
+                document.getElementById('venda-data').value = hoje;
+                document.getElementById('venda-cliente-input').value = '';
+                
+                mostrarPopupSucesso('Orçamento salvo com sucesso!');
+            });
+            
+            // Configurar botão para adicionar item à venda
+            document.getElementById('btn-adicionar-item').addEventListener('click', function() {
+                const produtoSelect = document.getElementById('venda-produto');
+                const produtoId = parseInt(produtoSelect.value);
+                const quantidade = parseInt(document.getElementById('venda-quantidade').value);
+                const descricao = document.getElementById('venda-descricao').value;
+                const precoManual = parseFloat(document.getElementById('venda-preco-manual').value);
+                
+                if (!produtoId || quantidade < 1) {
+                    alert('Selecione um produto e informe uma quantidade válida.');
+                    return;
+                }
+                
+                const produto = produtos.find(p => p.id === produtoId);
+                
+                if (!produto.manual && quantidade > produto.estoque) {
+                    alert(`Estoque insuficiente. Disponível: ${produto.estoque}`);
+                    return;
+                }
+                
+                // Usar preço manual se fornecido, senão usar preço do produto
+                const precoUnitario = precoManual || produto.preco;
+                
+                // Verificar se o produto já está na lista
+                const itemExistente = itensVendaAtual.find(item => item.produtoId === produtoId && item.precoUnitario === precoUnitario);
+                
+                if (itemExistente) {
+                    itemExistente.quantidade += quantidade;
+                    itemExistente.subtotal = itemExistente.quantidade * itemExistente.precoUnitario;
+                } else {
+                    itensVendaAtual.push({
+                        produtoId,
+                        nome: produto.nome,
+                        quantidade,
+                        precoUnitario,
+                        subtotal: quantidade * precoUnitario,
+                        manual: produto.manual,
+                        descricao: descricao || produto.descricao
+                    });
+                }
+                
+                atualizarItensVenda();
+                
+                // Resetar seleção
+                produtoSelect.value = '';
+                document.getElementById('venda-quantidade').value = 1;
+                document.getElementById('venda-descricao').value = '';
+                document.getElementById('venda-preco-manual').value = '';
+            });
+            
+            // Configurar formulário de recibo
+            document.getElementById('form-recibo').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const data = document.getElementById('recibo-data').value;
+                const valor = parseFloat(document.getElementById('recibo-valor').value);
+                const referente = document.getElementById('recibo-referente').value;
+                const numero = document.getElementById('recibo-numero').value;
+                
+                // Preencher o recibo para impressão
+                document.getElementById('recibo-print-numero').textContent = numero;
+                document.getElementById('recibo-print-cliente').textContent = clienteReciboAtual ? clienteReciboAtual.nome : "Não informado";
+                document.getElementById('recibo-print-valor').textContent = formatarMoeda(valor);
+                document.getElementById('recibo-print-referente').textContent = referente;
+                document.getElementById('recibo-print-data').textContent = new Date(data).toLocaleDateString('pt-BR');
+                
+                // Preencher dados da empresa
+                document.getElementById('recibo-print-empresa').textContent = empresaConfig.nomeFantasia || "Nome da Empresa";
+                document.getElementById('recibo-print-cnpj').textContent = `CNPJ: ${empresaConfig.cnpj || "00.000.000/0000-00"}`;
+                document.getElementById('recibo-print-endereco').textContent = `Endereço: ${empresaConfig.endereco || "Rua Exemplo, 123"}, ${empresaConfig.numero || "S/N"} - ${empresaConfig.cep || "00000-000"}`;
+                document.getElementById('recibo-print-assinatura').textContent = empresaConfig.responsavel || "Responsável";
+                
+                // Mostrar o recibo
+                document.getElementById('recibo-print').style.display = 'block';
+                document.getElementById('btn-imprimir-recibo').disabled = false;
+                document.getElementById('btn-enviar-email').disabled = false;
+                
+                // Incrementar número do recibo
+                document.getElementById('recibo-numero').value = String(parseInt(numero) + 1).padStart(4, '0');
+                
+                mostrarPopupSucesso('Recibo gerado com sucesso!');
+            });
+            
+            // Configurar botão de impressão do recibo
+            document.getElementById('btn-imprimir-recibo').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Configurar botão para enviar recibo por email
+            document.getElementById('btn-enviar-email').addEventListener('click', function() {
+                alert('Funcionalidade de envio por e-mail será implementada em breve!');
+            });
+            
+            // Configurar formulário de cliente
+            document.getElementById('form-cliente').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nome = document.getElementById('cliente-nome').value;
+                const documento = document.getElementById('cliente-documento').value;
+                const email = document.getElementById('cliente-email').value;
+                const telefone = document.getElementById('cliente-telefone').value;
+                const endereco = document.getElementById('cliente-endereco').value;
+                const cep = document.getElementById('cliente-cep').value;
+                const dataNascimento = document.getElementById('cliente-data-nascimento').value;
+                const newsletter = document.getElementById('cliente-newsletter').checked;
+                
+                const novoCliente = {
+                    id: clientes.length > 0 ? Math.max(...clientes.map(c => c.id)) + 1 : 1,
+                    nome,
+                    documento,
+                    email,
+                    telefone,
+                    endereco,
+                    cep,
+                    dataNascimento,
+                    newsletter
+                };
+                
+                clientes.push(novoCliente);
+                salvarDados();
+                carregarClientes();
+                carregarClientesCards();
+                carregarClientesParaSelecao();
+                this.reset();
+                
+                mostrarPopupSucesso('Cliente adicionado com sucesso!');
+            });
+            
+            // Configurar formulário de empresa
+            document.getElementById('form-empresa').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                empresaConfig.nomeFantasia = document.getElementById('empresa-nome-fantasia').value;
+                empresaConfig.razaoSocial = document.getElementById('empresa-razao-social').value;
+                empresaConfig.cnpj = document.getElementById('empresa-cnpj').value;
+                empresaConfig.endereco = document.getElementById('empresa-endereco').value;
+                empresaConfig.cep = document.getElementById('empresa-cep').value;
+                empresaConfig.numero = document.getElementById('empresa-numero').value;
+                empresaConfig.telefone = document.getElementById('empresa-telefone').value;
+                empresaConfig.responsavel = document.getElementById('empresa-responsavel').value;
+                
+                // Processar logo se existir
+                const logoInput = document.getElementById('empresa-logo');
+                if (logoInput.files.length > 0) {
+                    const file = logoInput.files[0];
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        empresaConfig.logo = e.target.result;
+                        salvarDados();
+                        atualizarDadosEmpresaDisplay();
+                    };
+                    
+                    reader.readAsDataURL(file);
+                } else {
+                    salvarDados();
+                    atualizarDadosEmpresaDisplay();
+                }
+                
+                mostrarPopupSucesso('Configurações salvas com sucesso!');
+            });
+            
+            // Configurar botão para salvar configurações do sistema
+            document.getElementById('btn-salvar-configs').addEventListener('click', function() {
+                sistemaConfig.itensPorPagina = parseInt(document.getElementById('config-itens-por-pagina').value);
+                sistemaConfig.alertaEstoque = parseInt(document.getElementById('config-alerta-estoque').value);
+                sistemaConfig.notificacoes = document.getElementById('config-notificacoes').checked;
+                sistemaConfig.backupAutomatico = document.getElementById('config-backup-automatico').checked;
+                
+                salvarDados();
+                mostrarPopupSucesso('Configurações do sistema salvas com sucesso!');
+            });
+            
+            // Configurar formulário de edição de cliente
+            document.getElementById('form-editar-cliente').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const id = parseInt(document.getElementById('editar-cliente-id').value);
+                const nome = document.getElementById('editar-cliente-nome').value;
+                const documento = document.getElementById('editar-cliente-documento').value;
+                const email = document.getElementById('editar-cliente-email').value;
+                const telefone = document.getElementById('editar-cliente-telefone').value;
+                const endereco = document.getElementById('editar-cliente-endereco').value;
+                const cep = document.getElementById('editar-cliente-cep').value;
+                
+                const clienteIndex = clientes.findIndex(c => c.id === id);
+                if (clienteIndex !== -1) {
+                    clientes[clienteIndex] = {
+                        ...clientes[clienteIndex],
+                        nome,
+                        documento,
+                        email,
+                        telefone,
+                        endereco,
+                        cep
+                    };
+                    
+                    salvarDados();
+                    carregarClientes();
+                    carregarClientesCards();
+                    carregarClientesParaSelecao();
+                    
+                    document.getElementById('modal-editar-cliente').style.display = 'none';
+                    
+                    mostrarPopupSucesso('Cliente atualizado com sucesso!');
+                }
+            });
+            
+            // Configurar botão de backup
+            document.getElementById('btn-backup').addEventListener('click', function() {
+                realizarBackup();
+            });
+            
+            // Configurar botão de restauração
+            document.getElementById('btn-restaurar').addEventListener('click', function() {
+                const fileInput = document.getElementById('backup-file');
+                if (fileInput.files.length === 0) {
+                    alert('Selecione um arquivo de backup para restaurar.');
+                    return;
+                }
+                
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    try {
+                        const dados = JSON.parse(e.target.result);
+                        restaurarBackup(dados);
+                    } catch (error) {
+                        document.getElementById('restore-error').style.display = 'block';
+                        setTimeout(() => {
+                            document.getElementById('restore-error').style.display = 'none';
+                        }, 3000);
+                    }
+                };
+                
+                reader.readAsText(file);
+            });
+            
+            // Configurar modais
+            const modalClientes = document.getElementById('modal-clientes');
+            const modalRetirada = document.getElementById('modal-retirada');
+            const modalDetalhesVenda = document.getElementById('modal-detalhes-venda');
+            const modalEditarCliente = document.getElementById('modal-editar-cliente');
+            const modalConfirmacao = document.getElementById('modal-confirmacao');
+            const closeButtons = document.querySelectorAll('.close');
+            
+            // Abrir modal de seleção de clientes para venda
+            document.getElementById('btn-selecionar-cliente-venda').addEventListener('click', function() {
+                abrirModalClientes('venda');
+            });
+            
+            // Abrir modal de seleção de clientes para recibo
+            document.getElementById('btn-selecionar-cliente-recibo').addEventListener('click', function() {
+                abrirModalClientes('recibo');
+            });
+            
+            // Fechar modais
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    modalClientes.style.display = 'none';
+                    modalRetirada.style.display = 'none';
+                    modalDetalhesVenda.style.display = 'none';
+                    modalEditarCliente.style.display = 'none';
+                    modalConfirmacao.style.display = 'none';
+                });
+            });
+            
+            // Fechar modal ao clicar fora dele
+            window.addEventListener('click', function(event) {
+                if (event.target == modalClientes) {
+                    modalClientes.style.display = 'none';
+                }
+                if (event.target == modalRetirada) {
+                    modalRetirada.style.display = 'none';
+                }
+                if (event.target == modalDetalhesVenda) {
+                    modalDetalhesVenda.style.display = 'none';
+                }
+                if (event.target == modalEditarCliente) {
+                    modalEditarCliente.style.display = 'none';
+                }
+                if (event.target == modalConfirmacao) {
+                    modalConfirmacao.style.display = 'none';
+                }
+            });
+            
+            // Configurar formas de pagamento
+            const inputsPagamento = document.querySelectorAll('#pagamento-valor-principal, #pagamento-valor-adicional');
+            inputsPagamento.forEach(input => {
+                input.addEventListener('input', function() {
+                    atualizarTotalPagamento();
+                });
+            });
+            
+            // Configurar botões de caixa
+            document.getElementById('btn-abrir-caixa').addEventListener('click', function() {
+                const saldoInicial = parseFloat(prompt('Informe o saldo inicial do caixa:'));
+                if (!isNaN(saldoInicial) && saldoInicial >= 0) {
+                    caixa.aberto = true;
+                    caixa.saldoInicial = saldoInicial;
+                    caixa.saldoAtual = saldoInicial;
+                    caixa.dataAbertura = new Date().toISOString();
+                    caixa.movimentacoes = [{
+                        tipo: 'abertura',
+                        valor: saldoInicial,
+                        data: new Date(),
+                        descricao: 'Abertura de caixa'
+                    }];
+                    salvarDados();
+                    atualizarDadosCaixa();
+                    
+                    mostrarPopupSucesso('Caixa aberto com sucesso!');
+                }
+            });
+            
+            document.getElementById('btn-fechar-caixa').addEventListener('click', function() {
+                mostrarConfirmacao(
+                    'Fechar Caixa', 
+                    'Deseja fechar o caixa? Esta ação registrará o fechamento do caixa atual.',
+                    function(confirmado) {
+                        if (confirmado) {
+                            // Salvar caixa atual no histórico
+                            const caixaFechado = {
+                                ...caixa,
+                                dataFechamento: new Date().toISOString()
+                            };
+                            caixasAnteriores.push(caixaFechado);
+                            
+                            // Resetar caixa atual
+                            caixa.aberto = false;
+                            caixa.saldoInicial = 0;
+                            caixa.saldoAtual = 0;
+                            caixa.movimentacoes = [];
+                            caixa.retiradas = 0;
+                            caixa.dataAbertura = null;
+                            caixa.dataFechamento = null;
+                            
+                            salvarDados();
+                            atualizarDadosCaixa();
+                            carregarCaixasAnteriores();
+                            
+                            mostrarPopupSucesso('Caixa fechado com sucesso!');
+                        }
+                    }
+                );
+            });
+            
+            document.getElementById('btn-retirada-caixa').addEventListener('click', function() {
+                if (!caixa.aberto) {
+                    alert('O caixa precisa estar aberto para registrar retiradas.');
+                    return;
+                }
+                modalRetirada.style.display = 'block';
+            });
+            
+            document.getElementById('btn-confirmar-retirada').addEventListener('click', function() {
+                const valor = parseFloat(document.getElementById('retirada-valor').value);
+                const motivo = document.getElementById('retirada-motivo').value;
+                
+                if (isNaN(valor) || valor <= 0) {
+                    alert('Informe um valor válido para a retirada.');
+                    return;
+                }
+                
+                if (valor > caixa.saldoAtual) {
+                    alert('Saldo insuficiente para esta retirada.');
+                    return;
+                }
+                
+                if (!motivo) {
+                    alert('Informe o motivo da retirada.');
+                    return;
+                }
+                
+                caixa.saldoAtual -= valor;
+                caixa.retiradas += valor;
+                caixa.movimentacoes.push({
+                    tipo: 'retirada',
+                    valor: -valor,
+                    data: new Date(),
+                    descricao: `Retirada: ${motivo}`
+                });
+                
+                salvarDados();
+                atualizarDadosCaixa();
+                modalRetirada.style.display = 'none';
+                document.getElementById('retirada-valor').value = '';
+                document.getElementById('retirada-motivo').value = '';
+                
+                mostrarPopupSucesso('Retirada registrada com sucesso!');
+            });
+            
+            // Configurar busca de produtos
+            document.getElementById('search-produtos').addEventListener('input', function() {
+                filtrarProdutos();
+            });
+            
+            document.getElementById('filter-categoria').addEventListener('change', function() {
+                filtrarProdutos();
+            });
+            
+            // Configurar busca de clientes
+            document.getElementById('search-clientes').addEventListener('input', function() {
+                filtrarClientes();
+            });
+            
+            // Configurar busca de clientes em cards
+            document.getElementById('search-clientes-cards').addEventListener('input', function() {
+                filtrarClientesCards();
+            });
+            
+            // Configurar busca de vendas
+            document.getElementById('search-vendas').addEventListener('input', function() {
+                filtrarVendas();
+            });
+            
+            // Configurar filtros de data para vendas
+            document.getElementById('filter-data-inicio').addEventListener('change', function() {
+                filtrarVendas();
+            });
+            
+            document.getElementById('filter-data-fim').addEventListener('change', function() {
+                filtrarVendas();
+            });
+            
+            // Configurar busca no modal de clientes
+            document.getElementById('modal-search-clientes').addEventListener('input', function() {
+                const termo = this.value.toLowerCase();
+                const clientesDivs = document.querySelectorAll('.modal-cliente-item');
+                
+                clientesDivs.forEach(div => {
+                    const texto = div.textContent.toLowerCase();
+                    div.style.display = texto.includes(termo) ? '' : 'none';
+                });
+            });
+            
+            // Configurar botão de perfil
+            document.getElementById('btn-perfil').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Funcionalidade de perfil será implementada em breve!');
+            });
+            
+            // Configurar botão de sair
+            document.getElementById('btn-sair').addEventListener('click', function(e) {
+                e.preventDefault();
+                mostrarConfirmacao(
+                    'Sair do Sistema',
+                    'Deseja realmente sair do sistema?',
+                    function(confirmado) {
+                        if (confirmado) {
+                            alert('Saindo do sistema...');
+                            // Redirecionar para página de login ou similar
+                        }
+                    }
+                );
+            });
+        }
+        
+        // Função para carregar dados do localStorage
+        function carregarDadosSalvos() {
+            const dadosSalvos = localStorage.getItem('sistemaComercial');
+            if (dadosSalvos) {
+                const dados = JSON.parse(dadosSalvos);
+                produtos = dados.produtos || produtos;
+                clientes = dados.clientes || clientes;
+                vendas = dados.vendas || vendas;
+                orcamentos = dados.orcamentos || orcamentos;
+                fornecedores = dados.fornecedores || fornecedores;
+                empresaConfig = dados.empresaConfig || empresaConfig;
+                sistemaConfig = dados.sistemaConfig || sistemaConfig;
+                caixa = dados.caixa || caixa;
+                caixasAnteriores = dados.caixasAnteriores || caixasAnteriores;
+                backups = dados.backups || backups;
+                
+                // Atualizar número do recibo baseado no último salvo
+                if (dados.ultimoNumeroRecibo) {
+                    document.getElementById('recibo-numero').value = dados.ultimoNumeroRecibo;
+                }
+                
+                // Atualizar configurações do sistema na interface
+                document.getElementById('config-itens-por-pagina').value = sistemaConfig.itensPorPagina;
+                document.getElementById('config-alerta-estoque').value = sistemaConfig.alertaEstoque;
+                document.getElementById('config-notificacoes').checked = sistemaConfig.notificacoes;
+                document.getElementById('config-backup-automatico').checked = sistemaConfig.backupAutomatico;
+            }
+        }
+        
+        // Função para salvar dados no localStorage
+        function salvarDados() {
+            const dados = {
+                produtos,
+                clientes,
+                vendas,
+                orcamentos,
+                fornecedores,
+                empresaConfig,
+                sistemaConfig,
+                caixa,
+                caixasAnteriores,
+                backups,
+                ultimoNumeroRecibo: document.getElementById('recibo-numero').value
+            };
+            localStorage.setItem('sistemaComercial', JSON.stringify(dados));
+        }
+        
+        // Função para realizar backup
+        function realizarBackup() {
+            const dados = {
+                produtos,
+                clientes,
+                vendas,
+                orcamentos,
+                fornecedores,
+                empresaConfig,
+                sistemaConfig,
+                caixasAnteriores,
+                dataBackup: new Date().toISOString()
+            };
+            
+            // Adicionar ao histórico de backups
+            backups.push({
+                data: new Date().toISOString(),
+                tamanho: JSON.stringify(dados).length
+            });
+            
+            // Salvar dados
+            salvarDados();
+            
+            // Criar download do arquivo
+            const dataStr = JSON.stringify(dados);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `backup-sistema-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            mostrarPopupSucesso('Backup realizado com sucesso!');
+        }
+        
+        // Função para restaurar backup
+        function restaurarBackup(dados) {
+            mostrarConfirmacao(
+                'Restaurar Backup',
+                'Esta ação substituirá todos os dados atuais. Deseja continuar?',
+                function(confirmado) {
+                    if (confirmado) {
+                        produtos = dados.produtos || produtos;
+                        clientes = dados.clientes || clientes;
+                        vendas = dados.vendas || vendas;
+                        orcamentos = dados.orcamentos || orcamentos;
+                        fornecedores = dados.fornecedores || fornecedores;
+                        empresaConfig = dados.empresaConfig || empresaConfig;
+                        sistemaConfig = dados.sistemaConfig || sistemaConfig;
+                        caixasAnteriores = dados.caixasAnteriores || caixasAnteriores;
+                        
+                        salvarDados();
+                        
+                        // Recarregar a página para aplicar as mudanças
+                        location.reload();
+                    }
+                }
+            );
+        }
+        
+        // Função para carregar fornecedores no select
+        function carregarFornecedores() {
+            const select = document.getElementById('produto-fornecedor');
+            // Manter a primeira opção e remover as demais
+            select.innerHTML = '<option value="">Selecione um fornecedor</option>';
+            
+            fornecedores.forEach(fornecedor => {
+                const option = document.createElement('option');
+                option.value = fornecedor.id;
+                option.textContent = fornecedor.nome;
+                select.appendChild(option);
+            });
+        }
+        
+        // Função para carregar produtos na tabela e no select de vendas
+        function carregarProdutos() {
+            const tbody = document.querySelector('#tabela-produtos tbody');
+            tbody.innerHTML = '';
+            
+            const select = document.getElementById('venda-produto');
+            // Manter a primeira opção e remover as demais
+            select.innerHTML = '<option value="">Selecione um produto</option>';
+            
+            // Aplicar filtros
+            const termoBusca = document.getElementById('search-produtos').value.toLowerCase();
+            const categoriaFiltro = document.getElementById('filter-categoria').value;
+            
+            let produtosFiltrados = produtos;
+            
+            if (termoBusca) {
+                produtosFiltrados = produtosFiltrados.filter(p => 
+                    p.id.toString().includes(termoBusca) || 
+                    p.codigo.toLowerCase().includes(termoBusca) || 
+                    p.nome.toLowerCase().includes(termoBusca) ||
+                    p.categoria.toLowerCase().includes(termoBusca)
+                );
+            }
+            
+            if (categoriaFiltro) {
+                produtosFiltrados = produtosFiltrados.filter(p => p.categoria === categoriaFiltro);
+            }
+            
+            // Calcular paginação
+            const itensPorPagina = sistemaConfig.itensPorPagina;
+            const totalPaginas = Math.ceil(produtosFiltrados.length / itensPorPagina);
+            paginacao.produtos.totalPaginas = totalPaginas;
+            
+            const inicio = (paginacao.produtos.paginaAtual - 1) * itensPorPagina;
+            const fim = inicio + itensPorPagina;
+            const produtosPagina = produtosFiltrados.slice(inicio, fim);
+            
+            // Preencher tabela
+            produtosPagina.forEach(produto => {
+                // Adicionar à tabela
+                const tr = document.createElement('tr');
+                
+                // Obter nome da categoria
+                let categoriaNome = '';
+                switch(produto.categoria) {
+                    case 'eletronicos': categoriaNome = 'Eletrônicos'; break;
+                    case 'informatica': categoriaNome = 'Informática'; break;
+                    case 'moveis': categoriaNome = 'Móveis'; break;
+                    case 'vestuario': categoriaNome = 'Vestuário'; break;
+                    case 'outros': categoriaNome = 'Outros'; break;
+                    default: categoriaNome = produto.categoria;
+                }
+                
+                tr.innerHTML = `
+                    <td>${produto.id}</td>
+                    <td>${produto.codigo}</td>
+                    <td>${produto.nome} ${produto.manual ? '<span class="info-badge">Manual</span>' : ''}</td>
+                    <td><span class="categoria-badge">${categoriaNome}</span></td>
+                    <td>${formatarMoeda(produto.preco)}</td>
+                    <td>${produto.manual ? 'N/A' : produto.estoque}</td>
+                    <td>${produto.manual ? 'Manual' : 'Estoque'}</td>
+                    <td>
+                        <button class="btn-icon btn-edit" onclick="editarProduto(${produto.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-icon btn-danger" onclick="confirmarRemocaoProduto(${produto.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+                
+                // Adicionar ao select (apenas se tiver estoque ou for manual)
+                if (produto.estoque > 0 || produto.manual) {
+                    const option = document.createElement('option');
+                    option.value = produto.id;
+                    option.textContent = `${produto.nome} - ${formatarMoeda(produto.preco)} ${produto.manual ? '(Manual)' : `(Estoque: ${produto.estoque})`}`;
+                    select.appendChild(option);
+                }
+            });
+            
+            // Atualizar paginação
+            atualizarPaginacao('produtos');
+        }
+        
+        // Função para filtrar produtos
+        function filtrarProdutos() {
+            paginacao.produtos.paginaAtual = 1;
+            carregarProdutos();
+        }
+        
+        // Função para confirmar remoção de produto
+        function confirmarRemocaoProduto(id) {
+            mostrarConfirmacao(
+                'Remover Produto',
+                'Tem certeza que deseja remover este produto?',
+                function(confirmado) {
+                    if (confirmado) {
+                        removerProduto(id);
+                    }
+                }
+            );
+        }
+        
+        // Função para remover produto
+        function removerProduto(id) {
+            produtos = produtos.filter(p => p.id !== id);
+            salvarDados();
+            carregarProdutos();
+            mostrarPopupSucesso('Produto removido com sucesso!');
+        }
+        
+        // Função para editar produto
+        function editarProduto(id) {
+            // Implementar edição de produto
+            alert('Funcionalidade de edição de produto será implementada em breve!');
+        }
+        
+        // Função para carregar clientes na tabela
+        function carregarClientes() {
+            const tbody = document.querySelector('#tabela-clientes tbody');
+            tbody.innerHTML = '';
+            
+            // Aplicar filtros
+            const termoBusca = document.getElementById('search-clientes').value.toLowerCase();
+            
+            let clientesFiltrados = clientes;
+            
+            if (termoBusca) {
+                clientesFiltrados = clientesFiltrados.filter(c => 
+                    c.id.toString().includes(termoBusca) || 
+                    c.nome.toLowerCase().includes(termoBusca) || 
+                    (c.documento && c.documento.toLowerCase().includes(termoBusca))
+                );
+            }
+            
+            // Calcular paginação
+            const itensPorPagina = sistemaConfig.itensPorPagina;
+            const totalPaginas = Math.ceil(clientesFiltrados.length / itensPorPagina);
+            paginacao.clientes.totalPaginas = totalPaginas;
+            
+            const inicio = (paginacao.clientes.paginaAtual - 1) * itensPorPagina;
+            const fim = inicio + itensPorPagina;
+            const clientesPagina = clientesFiltrados.slice(inicio, fim);
+            
+            // Preencher tabela
+            clientesPagina.forEach(cliente => {
+                const tr = document.createElement('tr');
+                
+                // Encontrar última compra do cliente
+                let ultimaCompra = '-';
+                const vendasCliente = vendas.filter(v => v.cliente && v.cliente.id === cliente.id);
+                if (vendasCliente.length > 0) {
+                    const ultimaVenda = vendasCliente.reduce((prev, current) => {
+                        return new Date(prev.data) > new Date(current.data) ? prev : current;
+                    });
+                    
+                    ultimaCompra = new Date(ultimaVenda.data).toLocaleDateString('pt-BR');
+                }
+                
+                tr.innerHTML = `
+                    <td>${cliente.id}</td>
+                    <td>${cliente.nome}</td>
+                    <td>${cliente.documento}</td>
+                    <td>${cliente.email || ''} ${cliente.telefone || ''}</td>
+                    <td>${ultimaCompra}</td>
+                    <td>
+                        <button class="btn-icon btn-edit" onclick="editarCliente(${cliente.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-icon btn-danger" onclick="confirmarRemocaoCliente(${cliente.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Atualizar paginação
+            atualizarPaginacao('clientes');
+        }
+        
+        // Função para filtrar clientes
+        function filtrarClientes() {
+            paginacao.clientes.paginaAtual = 1;
+            carregarClientes();
+        }
+        
+        // Função para confirmar remoção de cliente
+        function confirmarRemocaoCliente(id) {
+            if (id === 1) {
+                alert('Não é possível remover o cliente avulso.');
+                return;
+            }
+            
+            mostrarConfirmacao(
+                'Remover Cliente',
+                'Tem certeza que deseja remover este cliente?',
+                function(confirmado) {
+                    if (confirmado) {
+                        removerCliente(id);
+                    }
+                }
+            );
+        }
+        
+        // Função para remover cliente
+        function removerCliente(id) {
+            clientes = clientes.filter(c => c.id !== id);
+            salvarDados();
+            carregarClientes();
+            carregarClientesCards();
+            mostrarPopupSucesso('Cliente removido com sucesso!');
+        }
+        
+        // Função para carregar clientes em cards
+        function carregarClientesCards() {
+            const container = document.getElementById('cards-clientes-container');
+            container.innerHTML = '';
+            
+            // Aplicar filtros
+            const termoBusca = document.getElementById('search-clientes-cards').value.toLowerCase();
+            
+            let clientesFiltrados = clientes.filter(c => c.id !== 1); // Filtrar cliente avulso
+            
+            if (termoBusca) {
+                clientesFiltrados = clientesFiltrados.filter(c => 
+                    c.id.toString().includes(termoBusca) || 
+                    c.nome.toLowerCase().includes(termoBusca) || 
+                    (c.documento && c.documento.toLowerCase().includes(termoBusca))
+                );
+            }
+            
+            // Calcular paginação
+            const itensPorPagina = sistemaConfig.itensPorPagina;
+            const totalPaginas = Math.ceil(clientesFiltrados.length / itensPorPagina);
+            paginacao.clientes.totalPaginas = totalPaginas;
+            
+            const inicio = (paginacao.clientes.paginaAtual - 1) * itensPorPagina;
+            const fim = inicio + itensPorPagina;
+            const clientesPagina = clientesFiltrados.slice(inicio, fim);
+            
+            // Preencher cards
+            clientesPagina.forEach(cliente => {
+                const col = document.createElement('div');
+                col.className = 'col';
+                
+                const card = document.createElement('div');
+                card.className = 'card cliente-card';
+                card.innerHTML = `
+                    <h4>#${cliente.id} - ${cliente.nome}</h4>
+                    <p><strong>Documento:</strong> ${cliente.documento || 'Não informado'}</p>
+                    <p><strong>Contato:</strong> ${cliente.telefone || 'Não informado'}</p>
+                    <p><strong>E-mail:</strong> ${cliente.email || 'Não informado'}</p>
+                    <p><strong>Endereço:</strong> ${cliente.endereco || 'Não informado'}</p>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn-icon btn-edit" onclick="editarCliente(${cliente.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-icon btn-danger" onclick="confirmarRemocaoCliente(${cliente.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                
+                col.appendChild(card);
+                container.appendChild(col);
+            });
+            
+            // Atualizar paginação
+            atualizarPaginacao('clientes', 'cards');
+        }
+        
+        // Função para filtrar clientes em cards
+        function filtrarClientesCards() {
+            paginacao.clientes.paginaAtual = 1;
+            carregarClientesCards();
+        }
+        
+        // Função para abrir modal de seleção de clientes
+        function abrirModalClientes(tipo) {
+            const modal = document.getElementById('modal-clientes');
+            const lista = document.getElementById('modal-lista-clientes');
+            lista.innerHTML = '';
+            
+            // Adicionar opção de cliente não informado
+            const divNaoInformado = document.createElement('div');
+            divNaoInformado.className = 'modal-cliente-item';
+            divNaoInformado.textContent = 'Não informado';
+            divNaoInformado.style.padding = '0.5rem';
+            divNaoInformado.style.cursor = 'pointer';
+            divNaoInformado.style.borderBottom = '1px solid #eee';
+            divNaoInformado.addEventListener('click', function() {
+                if (tipo === 'venda') {
+                    clienteVendaAtual = null;
+                    document.getElementById('venda-cliente-input').value = 'Cliente não selecionado';
+                } else {
+                    clienteReciboAtual = null;
+                    document.getElementById('recibo-cliente-input').value = 'Cliente não selecionado';
+                }
+                modal.style.display = 'none';
+            });
+            lista.appendChild(divNaoInformado);
+            
+            // Adicionar clientes
+            clientes.forEach(cliente => {
+                if (cliente.id === 1) return; // Pular cliente avulso
+                
+                const div = document.createElement('div');
+                div.className = 'modal-cliente-item';
+                div.textContent = `#${cliente.id} - ${cliente.nome} - ${cliente.documento}`;
+                div.style.padding = '0.5rem';
+                div.style.cursor = 'pointer';
+                div.style.borderBottom = '1px solid #eee';
+                div.addEventListener('click', function() {
+                    if (tipo === 'venda') {
+                        clienteVendaAtual = cliente;
+                        document.getElementById('venda-cliente-input').value = cliente.nome;
+                    } else {
+                        clienteReciboAtual = cliente;
+                        document.getElementById('recibo-cliente-input').value = cliente.nome;
+                    }
+                    modal.style.display = 'none';
+                });
+                lista.appendChild(div);
+            });
+            
+            modal.style.display = 'block';
+        }
+        
+        // Função para atualizar a lista de itens da venda atual
+        function atualizarItensVenda() {
+            const tbody = document.querySelector('#tabela-itens-venda tbody');
+            tbody.innerHTML = '';
+            
+            itensVendaAtual.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.nome} ${item.descricao ? `<br><small>${item.descricao}</small>` : ''}</td>
+                    <td>${item.quantidade}</td>
+                    <td>${formatarMoeda(item.precoUnitario)}</td>
+                    <td>${formatarMoeda(item.subtotal)}</td>
+                    <td>
+                        <button class="btn-danger" onclick="removerItemVenda(${index})">Remover</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Atualizar total
+            const total = itensVendaAtual.reduce((soma, item) => soma + item.subtotal, 0);
+            document.getElementById('venda-total').textContent = formatarMoeda(total);
+            
+            // Atualizar total do pagamento
+            atualizarTotalPagamento();
+        }
+        
+        // Função para calcular o total do pagamento
+        function calcularTotalPagamento() {
+            const valorPrincipal = parseFloat(document.getElementById('pagamento-valor-principal').value) || 0;
+            const valorAdicional = parseFloat(document.getElementById('pagamento-valor-adicional').value) || 0;
+            
+            return valorPrincipal + valorAdicional;
+        }
+        
+        // Função para atualizar o total do pagamento
+        function atualizarTotalPagamento() {
+            const total = calcularTotalPagamento();
+            document.getElementById('pagamento-total').value = total.toFixed(2);
+            
+            // Verificar se o pagamento corresponde ao total da venda
+            const totalVenda = itensVendaAtual.reduce((soma, item) => soma + item.subtotal, 0);
+            const diferencaElement = document.getElementById('pagamento-diferenca');
+            
+            if (total !== totalVenda) {
+                diferencaElement.style.display = 'block';
+            } else {
+                diferencaElement.style.display = 'none';
+            }
+        }
+        
+        // Função para remover item da venda atual
+        function removerItemVenda(index) {
+            itensVendaAtual.splice(index, 1);
+            atualizarItensVenda();
+        }
+        
+        // Função para carregar vendas no histórico
+        function carregarVendas() {
+            const tbody = document.querySelector('#tabela-vendas tbody');
+            tbody.innerHTML = '';
+            
+            // Aplicar filtros
+            const termoBusca = document.getElementById('search-vendas').value.toLowerCase();
+            const dataInicio = document.getElementById('filter-data-inicio').value;
+            const dataFim = document.getElementById('filter-data-fim').value;
+            
+            let vendasFiltradas = vendas;
+            
+            if (termoBusca) {
+                vendasFiltradas = vendasFiltradas.filter(v => 
+                    v.id.toString().includes(termoBusca) || 
+                    (v.cliente && v.cliente.nome.toLowerCase().includes(termoBusca)) ||
+                    v.total.toString().includes(termoBusca)
+                );
+            }
+            
+            if (dataInicio) {
+                vendasFiltradas = vendasFiltradas.filter(v => v.data >= dataInicio);
+            }
+            
+            if (dataFim) {
+                vendasFiltradas = vendasFiltradas.filter(v => v.data <= dataFim);
+            }
+            
+            // Calcular paginação
+            const itensPorPagina = sistemaConfig.itensPorPagina;
+            const totalPaginas = Math.ceil(vendasFiltradas.length / itensPorPagina);
+            paginacao.vendas.totalPaginas = totalPaginas;
+            
+            const inicio = (paginacao.vendas.paginaAtual - 1) * itensPorPagina;
+            const fim = inicio + itensPorPagina;
+            const vendasPagina = vendasFiltradas.slice(inicio, fim);
+            
+            // Preencher tabela
+            vendasPagina.forEach(venda => {
+                const tr = document.createElement('tr');
+                
+                // Formatar informações de pagamento
+                let pagamentoInfo = '';
+                if (venda.formasPagamento) {
+                    const pag = venda.formasPagamento;
+                    if (pag.pix > 0) pagamentoInfo += `PIX: ${formatarMoeda(pag.pix)} `;
+                    if (pag.credito > 0) pagamentoInfo += `Crédito: ${formatarMoeda(pag.credito)} `;
+                    if (pag.debito > 0) pagamentoInfo += `Débito: ${formatarMoeda(pag.debito)} `;
+                    if (pag.dinheiro > 0) pagamentoInfo += `Dinheiro: ${formatarMoeda(pag.dinheiro)}`;
+                }
+                
+                // Definir badge de status
+                let statusBadge = '';
+                switch(venda.status) {
+                    case 'concluida': 
+                        statusBadge = '<span class="badge badge-success">Concluída</span>';
+                        break;
+                    case 'pendente':
+                        statusBadge = '<span class="badge badge-warning">Pendente</span>';
+                        break;
+                    case 'cancelada':
+                        statusBadge = '<span class="badge badge-danger">Cancelada</span>';
+                        break;
+                    default:
+                        statusBadge = '<span class="badge badge-info">'+venda.status+'</span>';
+                }
+                
+                tr.innerHTML = `
+                    <td>${new Date(venda.data).toLocaleDateString('pt-BR')}</td>
+                    <td>${venda.cliente ? venda.cliente.nome : 'Não informado'}</td>
+                    <td>${formatarMoeda(venda.total)}</td>
+                    <td>${pagamentoInfo}</td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <button onclick="detalharVenda(${venda.id})">Detalhes</button>
+                        ${venda.status === 'pendente' ? 
+                            `<button class="btn-success" onclick="concluirVenda(${venda.id})">Concluir</button>
+                             <button class="btn-danger" onclick="cancelarVenda(${venda.id})">Cancelar</button>` : ''
+                        }
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Atualizar paginação
+            atualizarPaginacao('vendas');
+        }
+        
+        // Função para filtrar vendas
+        function filtrarVendas() {
+            paginacao.vendas.paginaAtual = 1;
+            carregarVendas();
+        }
+        
+        // Função para concluir venda pendente
+        function concluirVenda(id) {
+            const vendaIndex = vendas.findIndex(v => v.id === id);
+            if (vendaIndex !== -1) {
+                vendas[vendaIndex].status = 'concluida';
+                salvarDados();
+                carregarVendas();
+                mostrarPopupSucesso('Venda concluída com sucesso!');
+            }
+        }
+        
+        // Função para cancelar venda pendente
+        function cancelarVenda(id) {
+            const vendaIndex = vendas.findIndex(v => v.id === id);
+            if (vendaIndex !== -1) {
+                vendas[vendaIndex].status = 'cancelada';
+                salvarDados();
+                carregarVendas();
+                mostrarPopupSucesso('Venda cancelada com sucesso!');
+            }
+        }
+        
+        // Função para mostrar detalhes da venda
+        function detalharVenda(id) {
+            const venda = vendas.find(v => v.id === id);
+            if (!venda) return;
+            
+            const modal = document.getElementById('modal-detalhes-venda');
+            const conteudo = document.getElementById('detalhes-venda-conteudo');
+            
+            let html = `
+                <p><strong>Venda #${venda.id}</strong></p>
+                <p><strong>Cliente:</strong> ${venda.cliente ? venda.cliente.nome : 'Não informado'}</p>
+                <p><strong>Data:</strong> ${new Date(venda.data).toLocaleDateString('pt-BR')}</p>
+                <p><strong>Status:</strong> ${venda.status}</p>
+                
+                <h4>Itens:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                            <th>Preço Unit.</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            venda.itens.forEach(item => {
+                html += `
+                    <tr>
+                        <td>${item.nome} ${item.descricao ? `<br><small>${item.descricao}</small>` : ''}</td>
+                        <td>${item.quantidade}</td>
+                        <td>${formatarMoeda(item.precoUnitario)}</td>
+                        <td>${formatarMoeda(item.subtotal)}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3">Total</th>
+                            <th>${formatarMoeda(venda.total)}</th>
+                        </tr>
+                    </tfoot>
+                </table>
+                
+                <h4>Formas de Pagamento:</h4>
+                <ul>
+            `;
+            
+            if (venda.formasPagamento) {
+                const pag = venda.formasPagamento;
+                if (pag.pix > 0) html += `<li>PIX: ${formatarMoeda(pag.pix)}</li>`;
+                if (pag.credito > 0) html += `<li>Cartão de Crédito: ${formatarMoeda(pag.credito)}</li>`;
+                if (pag.debito > 0) html += `<li>Cartão de Débito: ${formatarMoeda(pag.debito)}</li>`;
+                if (pag.dinheiro > 0) html += `<li>Dinheiro: ${formatarMoeda(pag.dinheiro)}</li>`;
+            }
+            
+            html += `</ul>`;
+            
+            conteudo.innerHTML = html;
+            modal.style.display = 'block';
+        }
+        
+        // Função para atualizar a exibição dos dados da empresa
+        function atualizarDadosEmpresaDisplay() {
+            document.getElementById('current-empresa-nome-fantasia').textContent = empresaConfig.nomeFantasia || "Não configurado";
+            document.getElementById('current-empresa-razao-social').textContent = empresaConfig.razaoSocial || "Não configurado";
+            document.getElementById('current-empresa-cnpj').textContent = empresaConfig.cnpj || "Não configurado";
+            document.getElementById('current-empresa-endereco').textContent = empresaConfig.endereco || "Não configurado";
+            document.getElementById('current-empresa-cep').textContent = empresaConfig.cep || "Não configurado";
+            document.getElementById('current-empresa-numero').textContent = empresaConfig.numero || "Não configurado";
+            document.getElementById('current-empresa-telefone').textContent = empresaConfig.telefone || "Não configurado";
+            document.getElementById('current-empresa-responsavel').textContent = empresaConfig.responsavel || "Não configurado";
+            document.getElementById('empresa-nome').textContent = empresaConfig.nomeFantasia || "Sistema Comercial";
+            
+            // Preencher formulário de empresa
+            document.getElementById('empresa-nome-fantasia').value = empresaConfig.nomeFantasia || "";
+            document.getElementById('empresa-razao-social').value = empresaConfig.razaoSocial || "";
+            document.getElementById('empresa-cnpj').value = empresaConfig.cnpj || "";
+            document.getElementById('empresa-endereco').value = empresaConfig.endereco || "";
+            document.getElementById('empresa-cep').value = empresaConfig.cep || "";
+            document.getElementById('empresa-numero').value = empresaConfig.numero || "";
+            document.getElementById('empresa-telefone').value = empresaConfig.telefone || "";
+            document.getElementById('empresa-responsavel').value = empresaConfig.responsavel || "";
+        }
+        
+        // Função para atualizar dados do caixa
+        function atualizarDadosCaixa() {
+            document.getElementById('saldo-inicial').textContent = formatarMoeda(caixa.saldoInicial);
+            document.getElementById('saldo-atual').textContent = formatarMoeda(caixa.saldoAtual);
+            document.getElementById('status-caixa').textContent = caixa.aberto ? 'Aberto' : 'Fechado';
+            document.getElementById('data-abertura').textContent = caixa.dataAbertura ? new Date(caixa.dataAbertura).toLocaleDateString('pt-BR') : '-';
+            
+            // Calcular totais por forma de pagamento
+            let totalVendas = 0;
+            let totalPix = 0;
+            let totalCredito = 0;
+            let totalDebito = 0;
+            let totalDinheiro = 0;
+            
+            vendas.forEach(venda => {
+                if (venda.formasPagamento && venda.status === 'concluida') {
+                    totalVendas += venda.total;
+                    totalPix += venda.formasPagamento.pix || 0;
+                    totalCredito += venda.formasPagamento.credito || 0;
+                    totalDebito += venda.formasPagamento.debito || 0;
+                    totalDinheiro += venda.formasPagamento.dinheiro || 0;
+                }
+            });
+            
+            document.getElementById('stat-vendas').textContent = formatarMoeda(totalVendas);
+            document.getElementById('stat-pix').textContent = formatarMoeda(totalPix);
+            document.getElementById('stat-credito').textContent = formatarMoeda(totalCredito);
+            document.getElementById('stat-debito').textContent = formatarMoeda(totalDebito);
+            document.getElementById('stat-dinheiro').textContent = formatarMoeda(totalDinheiro);
+            document.getElementById('stat-retiradas').textContent = formatarMoeda(caixa.retiradas);
+        }
+        
+        // Função para carregar caixas anteriores
+        function carregarCaixasAnteriores() {
+            const container = document.getElementById('lista-caixas-anteriores');
+            container.innerHTML = '';
+            
+            if (caixasAnteriores.length === 0) {
+                container.innerHTML = '<p>Nenhum caixa anterior encontrado.</p>';
+                return;
+            }
+            
+            caixasAnteriores.forEach((caixa, index) => {
+                const caixaDiv = document.createElement('div');
+                caixaDiv.className = 'caixa-dia';
+                caixaDiv.innerHTML = `
+                    <h4>Caixa #${index + 1} - ${new Date(caixa.dataAbertura).toLocaleDateString('pt-BR')}</h4>
+                    <p><strong>Saldo Inicial:</strong> ${formatarMoeda(caixa.saldoInicial)}</p>
+                    <p><strong>Saldo Final:</strong> ${formatarMoeda(caixa.saldoAtual)}</p>
+                    <p><strong>Status:</strong> ${caixa.dataFechamento ? 'Fechado' : 'Aberto'}</p>
+                `;
+                
+                container.appendChild(caixaDiv);
+            });
+        }
+        
+        // Função para atualizar dashboard
+        function atualizarDashboard() {
+            // Calcular vendas do mês
+            const hoje = new Date();
+            const primeiroDiaMes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+            const vendasMes = vendas.filter(v => {
+                const dataVenda = new Date(v.data);
+                return dataVenda >= primeiroDiaMes && v.status === 'concluida';
+            });
+            
+            const totalVendasMes = vendasMes.reduce((total, venda) => total + venda.total, 0);
+            document.getElementById('stat-vendas-mes').textContent = formatarMoeda(totalVendasMes);
+            
+            // Calcular produtos com estoque baixo
+            const estoqueBaixo = produtos.filter(p => !p.manual && p.estoque < sistemaConfig.alertaEstoque).length;
+            document.getElementById('stat-estoque-baixo').textContent = estoqueBaixo;
+            
+            // Calcular novos clientes do mês
+            const novosClientes = clientes.filter(c => {
+                // Simulação - considerar clientes adicionados nos últimos 30 dias
+                return c.id !== 1; // Remover cliente avulso
+            }).length;
+            
+            document.getElementById('stat-novos-clientes').textContent = novosClientes;
+            
+            // Carregar vendas recentes
+            const tbodyVendas = document.querySelector('#tabela-vendas-recentes tbody');
+            tbodyVendas.innerHTML = '';
+            
+            const vendasRecentes = [...vendas]
+                .filter(v => v.status === 'concluida')
+                .sort((a, b) => new Date(b.data) - new Date(a.data))
+                .slice(0, 5);
+            
+            vendasRecentes.forEach(venda => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${new Date(venda.data).toLocaleDateString('pt-BR')}</td>
+                    <td>${venda.cliente ? venda.cliente.nome : 'Não informado'}</td>
+                    <td>${formatarMoeda(venda.total)}</td>
+                    <td><span class="badge badge-success">Concluída</span></td>
+                `;
+                tbodyVendas.appendChild(tr);
+            });
+            
+            // Carregar top produtos
+            const tbodyProdutos = document.querySelector('#tabela-top-produtos tbody');
+            tbodyProdutos.innerHTML = '';
+            
+            // Calcular quantidade vendida por produto
+            const vendasPorProduto = {};
+            vendas.forEach(venda => {
+                if (venda.status === 'concluida') {
+                    venda.itens.forEach(item => {
+                        if (!vendasPorProduto[item.produtoId]) {
+                            vendasPorProduto[item.produtoId] = {
+                                quantidade: 0,
+                                receita: 0
+                            };
+                        }
+                        vendasPorProduto[item.produtoId].quantidade += item.quantidade;
+                        vendasPorProduto[item.produtoId].receita += item.subtotal;
+                    });
+                }
+            });
+            
+            // Converter para array e ordenar por receita
+            const topProdutos = Object.keys(vendasPorProduto).map(produtoId => {
+                const produto = produtos.find(p => p.id === parseInt(produtoId));
+                return {
+                    id: produtoId,
+                    nome: produto ? produto.nome : 'Produto não encontrado',
+                    quantidade: vendasPorProduto[produtoId].quantidade,
+                    receita: vendasPorProduto[produtoId].receita
+                };
+            }).sort((a, b) => b.receita - a.receita).slice(0, 5);
+            
+            topProdutos.forEach(produto => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${produto.nome}</td>
+                    <td>${produto.quantidade}</td>
+                    <td>${formatarMoeda(produto.receita)}</td>
+                `;
+                tbodyProdutos.appendChild(tr);
+            });
+            
+            // Carregar alertas
+            const alertasContainer = document.getElementById('alertas-container');
+            alertasContainer.innerHTML = '';
+            
+            // Alertas de estoque baixo
+            const produtosEstoqueBaixo = produtos.filter(p => !p.manual && p.estoque < sistemaConfig.alertaEstoque);
+            if (produtosEstoqueBaixo.length > 0) {
+                const alerta = document.createElement('div');
+                alerta.className = 'error-message';
+                alerta.innerHTML = `<p><i class="fas fa-exclamation-triangle"></i> ${produtosEstoqueBaixo.length} produto(s) com estoque baixo</p>`;
+                alertasContainer.appendChild(alerta);
+            }
+            
+            // Alertas de orçamentos pendentes
+            const orcamentosPendentes = orcamentos.filter(o => o.status === 'pendente');
+            if (orcamentosPendentes.length > 0) {
+                const alerta = document.createElement('div');
+                alerta.className = 'info-badge';
+                alerta.innerHTML = `<p><i class="fas fa-file-alt"></i> ${orcamentosPendentes.length} orçamento(s) pendente(s)</p>`;
+                alertasContainer.appendChild(alerta);
+            }
+            
+            // Alertas de aniversariantes
+            const hojeStr = new Date().toISOString().slice(5, 10); // MM-DD
+            const aniversariantes = clientes.filter(c => {
+                if (!c.dataNascimento) return false;
+                return c.dataNascimento.slice(5) === hojeStr;
+            });
+            
+            if (aniversariantes.length > 0) {
+                const alerta = document.createElement('div');
+                alerta.className = 'badge-success';
+                alerta.innerHTML = `<p><i class="fas fa-birthday-cake"></i> ${aniversariantes.length} cliente(s) aniversariante(s) hoje</p>`;
+                alertasContainer.appendChild(alerta);
+            }
+        }
+        
+        // Função para atualizar paginação
+        function atualizarPaginacao(tipo, subtipo = '') {
+            const paginacaoElement = document.getElementById(`paginacao-${tipo}${subtipo ? '-' + subtipo : ''}`);
+            if (!paginacaoElement) return;
+            
+            paginacaoElement.innerHTML = '';
+            
+            const paginaAtual = paginacao[tipo].paginaAtual;
+            const totalPaginas = paginacao[tipo].totalPaginas;
+            
+            if (totalPaginas <= 1) return;
+            
+            // Botão anterior
+            const btnAnterior = document.createElement('button');
+            btnAnterior.innerHTML = '&laquo;';
+            btnAnterior.disabled = paginaAtual === 1;
+            btnAnterior.addEventListener('click', () => {
+                if (paginaAtual > 1) {
+                    paginacao[tipo].paginaAtual = paginaAtual - 1;
+                    if (tipo === 'produtos') carregarProdutos();
+                    if (tipo === 'clientes' && subtipo === 'cards') carregarClientesCards();
+                    else if (tipo === 'clientes') carregarClientes();
+                    if (tipo === 'vendas') carregarVendas();
+                }
+            });
+            paginacaoElement.appendChild(btnAnterior);
+            
+            // Números das páginas
+            const inicio = Math.max(1, paginaAtual - 2);
+            const fim = Math.min(totalPaginas, inicio + 4);
+            
+            for (let i = inicio; i <= fim; i++) {
+                const btnPagina = document.createElement('button');
+                btnPagina.textContent = i;
+                btnPagina.classList.toggle('active', i === paginaAtual);
+                btnPagina.addEventListener('click', () => {
+                    paginacao[tipo].paginaAtual = i;
+                    if (tipo === 'produtos') carregarProdutos();
+                    if (tipo === 'clientes' && subtipo === 'cards') carregarClientesCards();
+                    else if (tipo === 'clientes') carregarClientes();
+                    if (tipo === 'vendas') carregarVendas();
+                });
+                paginacaoElement.appendChild(btnPagina);
+            }
+            
+            // Botão próximo
+            const btnProximo = document.createElement('button');
+            btnProximo.innerHTML = '&raquo;';
+            btnProximo.disabled = paginaAtual === totalPaginas;
+            btnProximo.addEventListener('click', () => {
+                if (paginaAtual < totalPaginas) {
+                    paginacao[tipo].paginaAtual = paginaAtual + 1;
+                    if (tipo === 'produtos') carregarProdutos();
+                    if (tipo === 'clientes' && subtipo === 'cards') carregarClientesCards();
+                    else if (tipo === 'clientes') carregarClientes();
+                    if (tipo === 'vendas') carregarVendas();
+                }
+            });
+            paginacaoElement.appendChild(btnProximo);
+        }
+        
+        // Inicializar a aplicação quando o documento estiver carregado
+        document.addEventListener('DOMContentLoaded', inicializar);
+    </script>
+</body>
+</html>
